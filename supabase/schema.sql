@@ -19,8 +19,16 @@ create table if not exists public.rsvps (
   name text not null check (char_length(trim(name)) between 1 and 200),
   email text not null check (char_length(email) <= 320 and email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
   attending boolean not null,
+  attending_sunday boolean,
+  dietary text check (char_length(dietary) <= 500),
   companions jsonb not null default '[]'::jsonb check (public.valid_companions(companions))
 );
+
+-- Sites set up before the Sunday question: add the column in place.
+alter table public.rsvps add column if not exists attending_sunday boolean;
+alter table public.rsvps drop constraint if exists sunday_needs_saturday;
+alter table public.rsvps add constraint sunday_needs_saturday check (attending or attending_sunday is not true);
+alter table public.rsvps add column if not exists dietary text check (char_length(dietary) <= 500);
 
 -- Guests (anon key, shipped in the static site) can only insert; reading stays in the dashboard.
 alter table public.rsvps enable row level security;
@@ -33,7 +41,7 @@ create policy "Guests can submit an RSVP"
 
 -- Column-level grant: id and created_at always come from their defaults.
 revoke all on public.rsvps from anon;
-grant insert (name, email, attending, companions) on public.rsvps to anon;
+grant insert (name, email, attending, attending_sunday, dietary, companions) on public.rsvps to anon;
 
 -- One row per guest (main respondent + companions), latest answer per email wins.
 -- Anyone knowing a guest's email could override their answer: check odd changes in the raw table.
@@ -45,13 +53,13 @@ with latest as (
   from public.rsvps
   order by lower(email), created_at desc
 )
-select l.email, l.name, false as is_child, l.attending, l.created_at
+select l.email, l.name, false as is_child, l.attending, l.created_at, l.attending_sunday, l.dietary
 from latest l
 union all
-select l.email, c->>'name', (c->>'is_child') = 'true', l.attending, l.created_at
+select l.email, c->>'name', (c->>'is_child') = 'true', l.attending, l.created_at, l.attending_sunday, l.dietary
 from latest l, jsonb_array_elements(l.companions) c;
 
 revoke all on public.rsvp_guests from anon, authenticated;
 
 -- Quick headcount:
--- select attending, is_child, count(*) from public.rsvp_guests group by 1, 2;
+-- select attending, attending_sunday, is_child, count(*) from public.rsvp_guests group by 1, 2, 3;

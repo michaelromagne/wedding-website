@@ -8,7 +8,7 @@ export const couple = { bride: "Candice", groom: "Michaël" };
 // Saturday 28 August 2027, 14h at the mairie (Europe/Paris, UTC+2 in summer).
 export const weddingDate = new Date("2027-08-28T14:00:00+02:00");
 export const weddingDateLabel = "Samedi 28 août 2027";
-export const rsvpDeadlineLabel = "31 janvier 2027";
+export const rsvpDeadlineLabel = "31 mars 2027";
 
 export const venue = {
   name: "Manoir de Kerleguer",
@@ -21,7 +21,7 @@ export const townHall = {
   mapsUrl: mapsUrl("Mairie de Guipavas"),
 };
 
-export type ScheduleIcon = "townHall" | "rings" | "cocktail" | "dinner" | "cake" | "disco" | "brunch";
+export type ScheduleIcon = "vows" | "arch" | "toast" | "table" | "disco" | "picnic";
 
 export interface ScheduleItem {
   time: string;
@@ -44,26 +44,25 @@ export const schedule: ScheduleDay[] = [
     items: [
       {
         time: "14h00",
-        icon: "townHall",
+        icon: "vows",
         title: "Cérémonie civile",
-        description: "On se dit oui une première fois, devant monsieur le maire.",
+        description: "On se dit oui une première fois !",
         place: townHall,
       },
       {
         time: "15h30",
-        icon: "rings",
+        icon: "arch",
         title: "Cérémonie laïque",
-        description: "Entourés de nos proches, dans les jardins du manoir.",
+        description: "Dans les jardins du manoir",
         place: venue,
       },
       {
         time: "17h00",
-        icon: "cocktail",
+        icon: "toast",
         title: "Cocktail",
-        description: "Bulles, jeux et retrouvailles au soleil (on l'espère !).",
+        description: "Bulles et ripaille au soleil (on l'espère !)",
       },
-      { time: "20h00", icon: "dinner", title: "Dîner" },
-      { time: "23h00", icon: "cake", title: "Dessert" },
+      { time: "20h00", icon: "table", title: "Dîner" },
       {
         time: "Ensuite",
         icon: "disco",
@@ -78,10 +77,10 @@ export const schedule: ScheduleDay[] = [
     items: [
       {
         time: "Fin de matinée",
-        icon: "brunch",
-        title: "Brunch",
+        icon: "picnic",
+        title: "Retour de noces",
         description:
-          "Sortez votre plus beau maillot de sport (vintage, club local, équipe nationale…) : olympiades par équipe, volley, spikeball, palet et pétanque au programme.",
+          "Venez avec le maillot de votre équipe fétiche, tous sports confondus. Le reste est une surprise !",
         place: venue,
       },
     ],
@@ -94,12 +93,12 @@ export const practicalInfo = [
     text: "Une partie d'entre vous dormira au manoir : nous vous contacterons personnellement. Pour les autres, nous partagerons une sélection d'hébergements à proximité de Brest et Guipavas.",
   },
   {
-    title: "Venir au manoir",
-    text: "Le Manoir de Kerleguer se trouve à Brest, à quelques minutes de Guipavas. Pensez au covoiturage, et prévoyez un capitaine de soirée !",
+    title: "Dress code",
+    text: "Venez comme vous aimez vous habiller pour les grandes occasions. Pour ceux qui cherchent une idée, les couleurs de ce site sont une jolie source d'inspiration.",
   },
   {
-    title: "Les enfants",
-    text: "Les enfants sont les bienvenus. Indiquez-les dans le formulaire de réponse pour que nous puissions tout prévoir.",
+    title: "Photo d'enfance",
+    text: "Envoyez-nous une photo de vous petit avant le jour J : promis, nous en ferons bon usage !",
   },
   {
     title: "Cadeaux",

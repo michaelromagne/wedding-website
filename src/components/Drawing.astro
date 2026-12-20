@@ -1,0 +1,25 @@
+---
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  class?: string;
+}
+
+const { src, class: className } = Astro.props;
+---
+
+<span
+  class:list={["drawing", className]}
+  style={`--drawing: url(${src.src}); aspect-ratio: ${src.width} / ${src.height};`}
+  aria-hidden="true"></span>
+
+<style>
+  /* Line art PNGs are alpha masks, so they take the text colour of their section. */
+  .drawing {
+    display: block;
+    width: 100%;
+    background: currentColor;
+    mask: var(--drawing) center / contain no-repeat;
+  }
+</style>

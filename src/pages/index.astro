@@ -7,6 +7,8 @@ import Welcome from "../components/Welcome.astro";
 import Programme from "../components/Programme.astro";
 import Infos from "../components/Infos.astro";
 import Rsvp from "../components/Rsvp.astro";
+import Drawing from "../components/Drawing.astro";
+import doves from "../assets/drawings/doves.png";
 import { couple, weddingDateLabel } from "../data/wedding";
 ---
 
@@ -24,7 +26,8 @@ import { couple, weddingDateLabel } from "../data/wedding";
     <div class="checker"></div>
   </main>
   <footer class="footer">
-    <p class="script footer__names">{couple.bride} &amp; {couple.groom}</p>
+    <div class="footer__doves"><Drawing src={doves} /></div>
+    <p class="script footer__names">{couple.bride} <span class="amp">&amp;</span> {couple.groom}</p>
     <p>{weddingDateLabel} · Brest</p>
   </footer>
 </Layout>
@@ -42,6 +45,11 @@ import { couple, weddingDateLabel } from "../data/wedding";
 
   .footer p {
     margin: 0;
+  }
+
+  .footer__doves {
+    width: 10rem;
+    margin: 0 auto 1.5rem;
   }
 
   .footer__names {

@@ -7,6 +7,10 @@ export interface Rsvp {
   name: string;
   email: string;
   attending: boolean;
+  /** Also coming on Sunday; null when not coming at all. */
+  attending_sunday: boolean | null;
+  /** Diets and allergies, free text. */
+  dietary: string | null;
   companions: Companion[];
 }
 

@@ -63,6 +63,12 @@ h3 {
   letter-spacing: 0;
 }
 
+/* Pinyon's own ampersand reads as a scribble: borrow the Didone one. */
+.script .amp {
+  font-family: var(--font-display);
+  font-size: 0.8em;
+}
+
 .section {
   padding: 6rem 1.5rem;
 }
@@ -121,7 +127,7 @@ h3 {
 }
 
 .stripes--green {
-  background: repeating-linear-gradient(90deg, var(--green) 0 0.6rem, var(--cream) 0.6rem 1.2rem);
+  background: repeating-linear-gradient(90deg, var(--green) 0 0.6rem, var(--wine) 0.6rem 1.2rem);
 }
 
 /* Cream (Programme) into green (Infos). */

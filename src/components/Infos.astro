@@ -1,4 +1,6 @@
 ---
+import Drawing from "./Drawing.astro";
+import manor from "../assets/drawings/manor.png";
 import { practicalInfo, townHall, venue } from "../data/wedding";
 ---
 
@@ -6,6 +8,7 @@ import { practicalInfo, townHall, venue } from "../data/wedding";
   <div class="section__inner">
     <h2 class="section__title"><span class="script">Les</span>Infos pratiques</h2>
     <p class="section__subtitle">Tout ce qu'il faut savoir avant de prendre la route</p>
+    <div class="manor"><Drawing src={manor} /></div>
 
     <div class="places">
       {
@@ -31,6 +34,11 @@ import { practicalInfo, townHall, venue } from "../data/wedding";
 </section>
 
 <style>
+  .manor {
+    width: min(15rem, 70%);
+    margin: -1.5rem auto 2.5rem;
+  }
+
   .places {
     display: flex;
     flex-wrap: wrap;

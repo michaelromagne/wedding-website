@@ -1,18 +1,20 @@
 ---
+import Drawing from "./Drawing.astro";
 import Illustration from "./Illustration.astro";
+import flutes from "../assets/drawings/flutes-toast.png";
 import { couple } from "../data/wedding";
 ---
 
 <section class="welcome" aria-label="Mot d'accueil">
   <div class="welcome__card">
-    <div class="welcome__bow"><Illustration name="bow" /></div>
+    <div class="welcome__bow"><Drawing src={flutes} /></div>
     <p>
-      Nous sommes si heureux de partager ce moment avec vous. Votre amour et votre soutien comptent énormément pour nous,
-      et nous avons hâte de vous retrouver à Brest pour nous dire oui.
+      Nous sommes heureux de partager ce grand jour avec vous, et nous avons hâte de vous retrouver
+      à Brest <span class="nowrap">pour nous dire oui</span>, entourés de ceux qui comptent pour nous.
     </p>
-    <p>Vous trouverez ici tout le programme et les infos pratiques du week-end.</p>
-    <p>Merci de faire partie de notre histoire&nbsp;: maintenant, place à la fête&nbsp;!</p>
-    <p class="welcome__signature script">{couple.bride} &amp; {couple.groom}</p>
+    <p>Vous trouverez ici le programme et les infos pratiques du week-end.</p>
+    <p>Merci d'être là, et place à la fête&nbsp;!</p>
+    <p class="welcome__signature script">{couple.bride} <span class="amp">&amp;</span> {couple.groom}</p>
     <div class="welcome__ornament"><Illustration name="sprigs" /></div>
   </div>
 </section>
@@ -20,9 +22,9 @@ import { couple } from "../data/wedding";
 <style>
   /* Wine & cream bars along the top, with the card sitting below them. */
   .welcome {
-    padding: 7rem 1.5rem 3rem;
+    padding: 9.5rem 1.5rem 3rem;
     background:
-      repeating-linear-gradient(90deg, var(--wine) 0 1rem, var(--cream) 1rem 2rem) top / 100% 2.5rem no-repeat,
+      repeating-linear-gradient(90deg, var(--wine) 0 0.6rem, var(--cream) 0.6rem 1.2rem) top / 100% 1.25rem no-repeat,
       var(--cream);
   }
 
@@ -43,19 +45,23 @@ import { couple } from "../data/wedding";
     color: var(--wine);
   }
 
+  .nowrap {
+    white-space: nowrap;
+  }
+
   .welcome__card p {
     margin: 0 0 1.2rem;
   }
 
   .welcome__bow {
     position: absolute;
-    top: -2.25rem;
+    top: -3.25rem;
     left: 50%;
-    width: 6rem;
+    width: 8.5rem;
     transform: translateX(-50%);
     padding: 0 0.75rem;
     background: var(--cream);
-    color: var(--wood);
+    color: var(--wine);
   }
 
   .welcome__ornament {

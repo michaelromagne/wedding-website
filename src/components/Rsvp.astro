@@ -36,11 +36,31 @@ const NOT_BLANK = ".*\\S.*";
         </div>
       </fieldset>
 
-      <fieldset class="field companions" hidden>
+      <fieldset class="field if-attending" hidden>
+        <legend>
+          Serez-vous aussi des nôtres le {schedule[1].day.toLowerCase()} pour {schedule[1].title.toLowerCase()}&nbsp;?
+        </legend>
+        <div class="choices">
+          <label class="choice">
+            <input type="radio" name="attending_sunday" value="yes" required />
+            <span>Oui, on prolonge&nbsp;!</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="attending_sunday" value="no" />
+            <span>Non, seulement le samedi</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field companions if-attending" hidden>
         <legend>Qui vous accompagne&nbsp;?</legend>
-        <p class="hint">Ajoutez chaque adulte ou enfant qui vient avec vous (et qui a été invité).</p>
         <ul class="companions__list"></ul>
         <button type="button" class="button companions__add">+ Ajouter une personne</button>
+      </fieldset>
+
+      <fieldset class="field if-attending" hidden>
+        <label for="rsvp-dietary">Régime alimentaire ou allergies&nbsp;? <span class="hint">(facultatif, précisez pour qui)</span></label>
+        <textarea id="rsvp-dietary" name="dietary" rows="2" maxlength="500" placeholder="Végétarien, sans gluten, allergie aux fruits à coque…"></textarea>
       </fieldset>
 
       <!-- Honeypot: hidden from humans, bots tend to fill it. -->
@@ -68,6 +88,8 @@ const NOT_BLANK = ".*\\S.*";
 
   const form = document.querySelector<HTMLFormElement>(".rsvp .form")!;
   const companions = form.querySelector<HTMLFieldSetElement>(".companions")!;
+  const ifAttending = [...form.querySelectorAll<HTMLFieldSetElement>(".if-attending")];
+  const showIfAttending = (show: boolean) => ifAttending.forEach((fieldset) => (fieldset.hidden = !show));
   const list = companions.querySelector<HTMLUListElement>(".companions__list")!;
   const addButton = companions.querySelector<HTMLButtonElement>(".companions__add")!;
   const status = form.querySelector<HTMLParagraphElement>(".form__status")!;
@@ -97,7 +119,7 @@ const NOT_BLANK = ".*\\S.*";
 
   form.addEventListener("change", (event) => {
     const target = event.target as HTMLInputElement;
-    if (target.name === "attending") companions.hidden = target.value !== "yes";
+    if (target.name === "attending") showIfAttending(target.value === "yes");
   });
 
   form.addEventListener("submit", async (event) => {
@@ -105,10 +127,10 @@ const NOT_BLANK = ".*\\S.*";
     const data = new FormData(form);
     if (data.get("website")) return;
 
-    // Hidden companion inputs must not block a "no" answer.
-    companions.disabled = companions.hidden === true;
+    // Hidden follow-up questions must not block a "no" answer.
+    ifAttending.forEach((fieldset) => (fieldset.disabled = fieldset.hidden === true));
     const valid = form.checkValidity();
-    companions.disabled = false;
+    ifAttending.forEach((fieldset) => (fieldset.disabled = false));
     if (!valid) {
       form.reportValidity();
       setStatus("Merci de compléter les champs manquants.", "error");
@@ -120,6 +142,8 @@ const NOT_BLANK = ".*\\S.*";
       name: String(data.get("name")).trim(),
       email: String(data.get("email")).trim(),
       attending,
+      attending_sunday: attending ? data.get("attending_sunday") === "yes" : null,
+      dietary: (attending && String(data.get("dietary")).trim()) || null,
       companions: attending
         ? [...list.querySelectorAll<HTMLLIElement>(".companion")].map((item) => ({
             name: item.querySelector("input")!.value.trim(),
@@ -134,7 +158,7 @@ const NOT_BLANK = ".*\\S.*";
       await submitRsvp(rsvp);
       form.reset();
       list.replaceChildren();
-      companions.hidden = true;
+      showIfAttending(false);
       refreshAddButton();
       setStatus(
         attending
@@ -207,7 +231,8 @@ const NOT_BLANK = ".*\\S.*";
   }
 
   input,
-  select {
+  select,
+  textarea {
     font: inherit;
     font-size: 1rem;
     color: var(--espresso);
@@ -218,8 +243,13 @@ const NOT_BLANK = ".*\\S.*";
     width: 100%;
   }
 
+  textarea {
+    resize: vertical;
+  }
+
   input:focus-visible,
-  select:focus-visible {
+  select:focus-visible,
+  textarea:focus-visible {
     outline: 2px solid var(--ruby);
     outline-offset: 1px;
   }
