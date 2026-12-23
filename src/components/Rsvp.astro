@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import { rsvpDeadlineLabel, schedule } from "../data/wedding";
+import jump from "../assets/extra/saut.png";
 
 const MAX_COMPANIONS = 10;
 // Rejects whitespace-only names, which the database would refuse.
@@ -8,6 +10,13 @@ const NOT_BLANK = ".*\\S.*";
 
 <section id="rsvp" class="section section--wine rsvp">
   <div class="section__inner">
+    <figure class="rsvp__jump">
+      <div class="rsvp__jump-photo film">
+        <Image src={jump} alt="Candice et Michaël sautant ensemble à l'élastique" widths={[320, 640]} sizes="18rem" />
+      </div>
+      <figcaption class="script">Prêts à sauter le pas&nbsp;?</figcaption>
+    </figure>
+
     <h2 class="section__title"><span class="script">Serez-vous</span>des nôtres&nbsp;?</h2>
     <p class="section__subtitle">Merci de nous répondre avant le {rsvpDeadlineLabel}</p>
 
@@ -176,6 +185,33 @@ const NOT_BLANK = ".*\\S.*";
 </script>
 
 <style>
+  .rsvp__jump {
+    width: min(18rem, 80%);
+    margin: 0 auto 3rem;
+    padding: 0.6rem 0.6rem 0;
+    background: var(--cream);
+    transform: rotate(2.5deg);
+    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.3);
+  }
+
+  .rsvp__jump-photo {
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+
+  .rsvp__jump-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+
+  .rsvp__jump figcaption {
+    padding: 0.6rem 0 0.9rem;
+    font-size: 1.9rem;
+    color: var(--wine);
+  }
+
   .form {
     max-width: 34rem;
     margin: 0 auto;
