@@ -52,11 +52,16 @@ const slots = Array.from({ length: SLOTS }, (_, index) => photos[index]);
     box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.3);
   }
 
+  /* Top row holds portrait shots, bottom row landscapes: match their shape to crop as little as possible. */
   .photos__frame {
     margin: 0;
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
     background: var(--linen);
+  }
+
+  .photos__frame:nth-child(n + 3) {
+    aspect-ratio: 4 / 3;
   }
 
   .photos__frame img {
