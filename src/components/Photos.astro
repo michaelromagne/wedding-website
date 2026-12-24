@@ -8,37 +8,34 @@ const SLOTS = 4;
 const files = import.meta.glob<{ default: ImageMetadata }>("../assets/photos/*.{jpg,jpeg,png,webp,avif}", {
   eager: true,
 });
-// Hand-written date notes, keyed by photo file name (without extension).
-const NOTES: Record<string, string> = { "1-bisou": "22 août 2014" };
+// Date written above the strip, pointing at the first photo.
+const FIRST_PHOTO_DATE = "22 août 2014";
 
 const photos = Object.keys(files)
   .sort()
   .slice(0, SLOTS)
-  .map((path) => ({
-    image: files[path].default,
-    note: NOTES[path.split("/").pop()!.replace(/\.\w+$/, "")],
-  }));
+  .map((path) => ({ image: files[path].default }));
 const slots = Array.from({ length: SLOTS }, (_, index) => photos[index]);
 ---
 
 <section class="photos" aria-label="Photos">
   <div class="photos__booth">
     {
+      photos[0] && (
+        <p class="photos__note">
+          <span>{FIRST_PHOTO_DATE}</span>
+          <svg class="photos__arrow" viewBox="0 0 60 40" aria-hidden="true">
+            <path d="M4 8 C 24 6, 42 14, 50 34" />
+            <path d="M40 28 L 50 35 L 55 24" />
+          </svg>
+        </p>
+      )
+    }
+    {
       slots.map((photo) => (
         <figure class={photo ? "photos__frame film" : "photos__frame"}>
           {photo ? (
-            <>
-              <Image src={photo.image} alt="Candice et Michaël" widths={[300, 600]} sizes="(max-width: 40rem) 42vw, 15rem" />
-              {photo.note && (
-                <figcaption class="photos__note">
-                  <svg class="photos__arrow" viewBox="0 0 60 50" aria-hidden="true">
-                    <path d="M8 44 C 16 26, 30 14, 50 8" />
-                    <path d="M40 4 L 51 8 L 43 17" />
-                  </svg>
-                  <span>{photo.note}</span>
-                </figcaption>
-              )}
-            </>
+            <Image src={photo.image} alt="Candice et Michaël" widths={[300, 600]} sizes="(max-width: 40rem) 42vw, 15rem" />
           ) : (
             <span class="photos__placeholder" aria-hidden="true"></span>
           )}
@@ -82,38 +79,34 @@ const slots = Array.from({ length: SLOTS }, (_, index) => photos[index]);
     object-fit: cover;
   }
 
-  /* Scrapbook-style green marker note over the photo. */
+  /* Hand-written-style date in the strip's top margin, pointing down at the first photo. */
   .photos__note {
-    position: absolute;
-    left: 6%;
-    bottom: 6%;
-    z-index: 1;
+    grid-column: 1 / -1;
     display: flex;
-    flex-direction: column;
     align-items: flex-start;
-    color: #5ee048;
-    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.85));
-    pointer-events: none;
-  }
-
-  .photos__arrow {
-    width: clamp(1.8rem, 9vw, 3rem);
-    margin-left: 45%;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 4.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    gap: 0.3rem;
+    margin: 0.2rem 0 -0.2rem 0.6rem;
+    color: var(--green);
+    text-align: left;
   }
 
   .photos__note span {
     font-family: var(--font-sans);
     font-weight: 600;
-    font-size: clamp(0.8rem, 3.4vw, 1.15rem);
+    font-size: clamp(0.8rem, 3.4vw, 1.05rem);
     letter-spacing: 0.04em;
-    line-height: 1;
-    transform: rotate(-5deg);
+    transform: rotate(-3deg);
     white-space: nowrap;
+  }
+
+  .photos__arrow {
+    width: clamp(1.8rem, 8vw, 2.6rem);
+    margin-top: 0.35rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .photos__placeholder {
